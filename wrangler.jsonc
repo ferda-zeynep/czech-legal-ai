@@ -1,0 +1,9 @@
+{
+  // Must match the Worker name in the Cloudflare dashboard
+  "name": "czech-legal-ai",
+  "compatibility_date": "2026-12-13",
+  // Static assets only: no Worker script, only site/ is uploaded
+  "assets": {
+    "directory": "./site"
+  }
+}
