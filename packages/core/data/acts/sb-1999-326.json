@@ -1,5 +1,5 @@
 {
-  "_source": "Fixture for tests. Text of § 9 taken from LawCodex/cz (Markdown export of e-Sbírka, retrieved 2026-10-11); the anchors of § 9, odst_1 and pism_a–c were checked against the e-Sbírka fragment API on 2026-12-14.",
+  "_source": "Consolidated text from e-Sbírka (https://e-sbirka.gov.cz/sb/1999/326/2026-06-12), retrieved 2026-12-14 by packages/ingest. Only par_9 is included (test fixture).",
   "act": {
     "id": "sb/1999/326",
     "title": "Zákon č. 326/1999 Sb., o pobytu cizinců na území České republiky a o změně některých zákonů",
@@ -20,6 +20,7 @@
           "type": "Paragraf",
           "label": "§ 9",
           "text": "",
+          "sourceFragmentId": 4237823,
           "heading": "Odepření vstupu na území"
         },
         {
@@ -29,7 +30,8 @@
           "order": 2,
           "type": "Odstavec_Dc",
           "label": "(1)",
-          "text": "Policie odepře cizinci vstup na území, jestliže"
+          "text": "Policie odepře cizinci vstup na území, jestliže",
+          "sourceFragmentId": 4237833
         },
         {
           "anchor": "par_9/odst_1/pism_a",
@@ -38,7 +40,8 @@
           "order": 3,
           "type": "Pismeno_Lb",
           "label": "a)",
-          "text": "nemá platný cestovní doklad,"
+          "text": "nemá platný cestovní doklad,",
+          "sourceFragmentId": 4249761
         },
         {
           "anchor": "par_9/odst_1/pism_b",
@@ -47,7 +50,8 @@
           "order": 4,
           "type": "Pismeno_Lb",
           "label": "b)",
-          "text": "předloží padělaný nebo pozměněný cestovní doklad, vízum nebo povolení k pobytu,"
+          "text": "předloží padělaný nebo pozměněný cestovní doklad, vízum nebo povolení k pobytu,",
+          "sourceFragmentId": 4249765
         },
         {
           "anchor": "par_9/odst_1/pism_c",
@@ -56,7 +60,8 @@
           "order": 5,
           "type": "Pismeno_Lb",
           "label": "c)",
-          "text": "nepředloží vízum, podléhá-li cizinec vízové povinnosti nebo povolení k pobytu,"
+          "text": "nepředloží vízum, podléhá-li cizinec vízové povinnosti nebo povolení k pobytu,",
+          "sourceFragmentId": 4249767
         },
         {
           "anchor": "par_9/odst_1/pism_d",
@@ -65,7 +70,8 @@
           "order": 6,
           "type": "Pismeno_Lb",
           "label": "d)",
-          "text": "nepředloží doklady prokazující účel a zabezpečení podmínek pobytu na území,"
+          "text": "nepředloží doklady prokazující účel a zabezpečení podmínek pobytu na území,",
+          "sourceFragmentId": 4249769
         },
         {
           "anchor": "par_9/odst_1/pism_e",
@@ -74,7 +80,8 @@
           "order": 7,
           "type": "Pismeno_Lb",
           "label": "e)",
-          "text": "nemá dostatečné množství prostředků k pobytu na území a k vycestování z území,"
+          "text": "nemá dostatečné množství prostředků k pobytu na území a k vycestování z území,",
+          "sourceFragmentId": 4249771
         },
         {
           "anchor": "par_9/odst_1/pism_f",
@@ -83,7 +90,8 @@
           "order": 8,
           "type": "Pismeno_Lb",
           "label": "f)",
-          "text": "je nežádoucí osobou (§ 154),"
+          "text": "je nežádoucí osobou (§ 154),",
+          "sourceFragmentId": 4249773
         },
         {
           "anchor": "par_9/odst_1/pism_g",
@@ -92,7 +100,8 @@
           "order": 9,
           "type": "Pismeno_Lb",
           "label": "g)",
-          "text": "je zařazen do informačního systému vytvořeného státy, které jsou vázány mezinárodními smlouvami o odstraňování kontrol na společných hranicích (dále jen „smluvní stát“), za účelem získání přehledu o cizincích, jimž nelze umožnit vstup na území smluvních států (dále jen „informační systém smluvních států“); to neplatí, je-li cizinci uděleno vízum opravňující pouze k pobytu na území,"
+          "text": "je zařazen do informačního systému vytvořeného státy, které jsou vázány mezinárodními smlouvami o odstraňování kontrol na společných hranicích (dále jen „smluvní stát“), za účelem získání přehledu o cizincích, jimž nelze umožnit vstup na území smluvních států (dále jen „informační systém smluvních států“); to neplatí, je-li cizinci uděleno vízum opravňující pouze k pobytu na území,",
+          "sourceFragmentId": 4249775
         },
         {
           "anchor": "par_9/odst_1/pism_h",
@@ -101,7 +110,8 @@
           "order": 10,
           "type": "Pismeno_Lb",
           "label": "h)",
-          "text": "je důvodné nebezpečí, že by cizinec mohl při svém pobytu na území ohrozit bezpečnost státu, závažným způsobem narušit veřejný pořádek nebo ohrozit mezinárodní vztahy České republiky,"
+          "text": "je důvodné nebezpečí, že by cizinec mohl při svém pobytu na území ohrozit bezpečnost státu, závažným způsobem narušit veřejný pořádek nebo ohrozit mezinárodní vztahy České republiky,",
+          "sourceFragmentId": 4249777
         },
         {
           "anchor": "par_9/odst_1/pism_i",
@@ -110,7 +120,8 @@
           "order": 11,
           "type": "Pismeno_Lb",
           "label": "i)",
-          "text": "je důvodné nebezpečí, že by cizinec mohl při svém pobytu na území jiného smluvního státu ohrozit jeho bezpečnost nebo v něm závažným způsobem narušit veřejný pořádek anebo ohrozit mezinárodní vztahy smluvních států, nebo"
+          "text": "je důvodné nebezpečí, že by cizinec mohl při svém pobytu na území jiného smluvního státu ohrozit jeho bezpečnost nebo v něm závažným způsobem narušit veřejný pořádek anebo ohrozit mezinárodní vztahy smluvních států, nebo",
+          "sourceFragmentId": 4249781
         },
         {
           "anchor": "par_9/odst_1/pism_j",
@@ -119,7 +130,8 @@
           "order": 12,
           "type": "Pismeno_Lb",
           "label": "j)",
-          "text": "nesplňuje požadavky stanovené opatřením Ministerstva zdravotnictví před zavlečením infekčního onemocnění ze zahraničí podle zákona o ochraně veřejného zdraví (dále jen „požadavek opatření před zavlečením infekčního onemocnění“)."
+          "text": "nesplňuje požadavky stanovené opatřením Ministerstva zdravotnictví před zavlečením infekčního onemocnění ze zahraničí podle zákona o ochraně veřejného zdraví (dále jen „požadavek opatření před zavlečením infekčního onemocnění“).",
+          "sourceFragmentId": 4250715
         },
         {
           "anchor": "par_9/odst_2",
@@ -128,7 +140,8 @@
           "order": 13,
           "type": "Odstavec_Dc",
           "label": "(2)",
-          "text": "Cizinci, kterému bylo uděleno vízum k pobytu nad 90 dnů za účelem převzetí povolení k dlouhodobému pobytu nebo povolení k trvalému pobytu, může policie odepřít vstup na území z důvodu uvedeného v odstavci 1 písm. a), b), f) až j)."
+          "text": "Cizinci, kterému bylo uděleno vízum k pobytu nad 90 dnů za účelem převzetí povolení k dlouhodobému pobytu nebo povolení k trvalému pobytu, může policie odepřít vstup na území z důvodu uvedeného v odstavci 1 písm. a), b), f) až j).",
+          "sourceFragmentId": 4237869
         },
         {
           "anchor": "par_9/odst_3",
@@ -137,7 +150,8 @@
           "order": 14,
           "type": "Odstavec_Dc",
           "label": "(3)",
-          "text": "Policie odepře vstup na území"
+          "text": "Policie odepře vstup na území",
+          "sourceFragmentId": 4237895
         },
         {
           "anchor": "par_9/odst_3/pism_a",
@@ -146,52 +160,148 @@
           "order": 15,
           "type": "Pismeno_Lb",
           "label": "a)",
-          "text": "občanu Evropské unie,\n1. nemá-li platný cestovní doklad a nesplňuje-li podmínky podle § 5 odst. 5,\n2. předloží-li padělaný nebo pozměněný cestovní doklad nebo povolení k pobytu,\n3. nesplňuje-li požadavky opatření před zavlečením infekčního onemocnění,\n4. je-li důvodné nebezpečí, že by při svém pobytu na území mohl ohrozit bezpečnost státu nebo závažným způsobem narušit veřejný pořádek, nebo\n5. je-li zařazen do evidence nežádoucích osob a příslušný orgán, který uplatnil podnět na zařazení občana Evropské unie do této evidence (§ 154 odst. 2), poskytne dodatečné informace, po jejichž vyhodnocení lze mít za to, že trvá důvodné nebezpečí, že by mohl při svém pobytu na území ohrozit bezpečnost státu nebo závažným způsobem narušit veřejný pořádek,"
+          "text": "občanu Evropské unie,",
+          "sourceFragmentId": 4237897
+        },
+        {
+          "anchor": "par_9/odst_3/pism_a/bod_1",
+          "path": "cast_1/hlava_2/par_9/odst_3/pism_a/bod_1",
+          "parentAnchor": "par_9/odst_3/pism_a",
+          "order": 16,
+          "type": "Bod_Dd",
+          "label": "1.",
+          "text": "nemá-li platný cestovní doklad a nesplňuje-li podmínky podle § 5 odst. 5,",
+          "sourceFragmentId": 4237899
+        },
+        {
+          "anchor": "par_9/odst_3/pism_a/bod_2",
+          "path": "cast_1/hlava_2/par_9/odst_3/pism_a/bod_2",
+          "parentAnchor": "par_9/odst_3/pism_a",
+          "order": 17,
+          "type": "Bod_Dd",
+          "label": "2.",
+          "text": "předloží-li padělaný nebo pozměněný cestovní doklad nebo povolení k pobytu,",
+          "sourceFragmentId": 4237901
+        },
+        {
+          "anchor": "par_9/odst_3/pism_a/bod_3",
+          "path": "cast_1/hlava_2/par_9/odst_3/pism_a/bod_3",
+          "parentAnchor": "par_9/odst_3/pism_a",
+          "order": 18,
+          "type": "Bod_Dd",
+          "label": "3.",
+          "text": "nesplňuje-li požadavky opatření před zavlečením infekčního onemocnění,",
+          "sourceFragmentId": 4250717
+        },
+        {
+          "anchor": "par_9/odst_3/pism_a/bod_4",
+          "path": "cast_1/hlava_2/par_9/odst_3/pism_a/bod_4",
+          "parentAnchor": "par_9/odst_3/pism_a",
+          "order": 19,
+          "type": "Bod_Dd",
+          "label": "4.",
+          "text": "je-li důvodné nebezpečí, že by při svém pobytu na území mohl ohrozit bezpečnost státu nebo závažným způsobem narušit veřejný pořádek, nebo",
+          "sourceFragmentId": 4237905
+        },
+        {
+          "anchor": "par_9/odst_3/pism_a/bod_5",
+          "path": "cast_1/hlava_2/par_9/odst_3/pism_a/bod_5",
+          "parentAnchor": "par_9/odst_3/pism_a",
+          "order": 20,
+          "type": "Bod_Dd",
+          "label": "5.",
+          "text": "je-li zařazen do evidence nežádoucích osob a příslušný orgán, který uplatnil podnět na zařazení občana Evropské unie do této evidence (§ 154 odst. 2), poskytne dodatečné informace, po jejichž vyhodnocení lze mít za to, že trvá důvodné nebezpečí, že by mohl při svém pobytu na území ohrozit bezpečnost státu nebo závažným způsobem narušit veřejný pořádek,",
+          "sourceFragmentId": 4237909
         },
         {
           "anchor": "par_9/odst_3/pism_b",
           "path": "cast_1/hlava_2/par_9/odst_3/pism_b",
           "parentAnchor": "par_9/odst_3",
-          "order": 16,
+          "order": 21,
           "type": "Pismeno_Lb",
           "label": "b)",
-          "text": "rodinnému příslušníkovi občana Evropské unie, který sám není občanem Evropské unie,\n1. z důvodů uvedených v písmenu a),\n2. nepředloží-li vízum, podléhá-li vízové povinnosti, nebo povolení k pobytu,\n3. je-li důvodné nebezpečí, že by mohl ohrozit bezpečnost jiného smluvního státu nebo v něm závažným způsobem narušit veřejný pořádek,\n4. je-li zařazen do informačního systému smluvních států a příslušný orgán, který rodinného příslušníka do tohoto systému zařadil, poskytne dodatečné informace, po jejichž vyhodnocení lze mít za to, že trvá důvodné nebezpečí, že by mohl při svém pobytu na území jiného smluvního státu ohrozit jeho bezpečnost nebo závažným způsobem narušit veřejný pořádek."
+          "text": "rodinnému příslušníkovi občana Evropské unie, který sám není občanem Evropské unie,",
+          "sourceFragmentId": 4237911
+        },
+        {
+          "anchor": "par_9/odst_3/pism_b/bod_1",
+          "path": "cast_1/hlava_2/par_9/odst_3/pism_b/bod_1",
+          "parentAnchor": "par_9/odst_3/pism_b",
+          "order": 22,
+          "type": "Bod_Dd",
+          "label": "1.",
+          "text": "z důvodů uvedených v písmenu a),",
+          "sourceFragmentId": 4237913
+        },
+        {
+          "anchor": "par_9/odst_3/pism_b/bod_2",
+          "path": "cast_1/hlava_2/par_9/odst_3/pism_b/bod_2",
+          "parentAnchor": "par_9/odst_3/pism_b",
+          "order": 23,
+          "type": "Bod_Dd",
+          "label": "2.",
+          "text": "nepředloží-li vízum, podléhá-li vízové povinnosti, nebo povolení k pobytu,",
+          "sourceFragmentId": 4237915
+        },
+        {
+          "anchor": "par_9/odst_3/pism_b/bod_3",
+          "path": "cast_1/hlava_2/par_9/odst_3/pism_b/bod_3",
+          "parentAnchor": "par_9/odst_3/pism_b",
+          "order": 24,
+          "type": "Bod_Dd",
+          "label": "3.",
+          "text": "je-li důvodné nebezpečí, že by mohl ohrozit bezpečnost jiného smluvního státu nebo v něm závažným způsobem narušit veřejný pořádek,",
+          "sourceFragmentId": 4237919
+        },
+        {
+          "anchor": "par_9/odst_3/pism_b/bod_4",
+          "path": "cast_1/hlava_2/par_9/odst_3/pism_b/bod_4",
+          "parentAnchor": "par_9/odst_3/pism_b",
+          "order": 25,
+          "type": "Bod_Dd",
+          "label": "4.",
+          "text": "je-li zařazen do informačního systému smluvních států a příslušný orgán, který rodinného příslušníka do tohoto systému zařadil, poskytne dodatečné informace, po jejichž vyhodnocení lze mít za to, že trvá důvodné nebezpečí, že by mohl při svém pobytu na území jiného smluvního státu ohrozit jeho bezpečnost nebo závažným způsobem narušit veřejný pořádek.",
+          "sourceFragmentId": 4237923
         },
         {
           "anchor": "par_9/odst_4",
           "path": "cast_1/hlava_2/par_9/odst_4",
           "parentAnchor": "par_9",
-          "order": 17,
+          "order": 26,
           "type": "Odstavec_Dc",
           "label": "(4)",
-          "text": "Policie vydá rozhodnutí o odepření vstupu, jestliže odepře vstup na území občanu Evropské unie z důvodů uvedených v odstavci 3 písm. a). Obdobně policie postupuje i v případě rodinného příslušníka občana Evropské unie, pokud rodinný příslušník tohoto občana Evropské unie doprovází nebo pokud rodinný příslušník prokáže, že tento občan Evropské unie pobývá na území. Rozhodnutí o odepření vstupu se nevydá, je-li důvodem odepření vstupu pravomocné rozhodnutí soudu o trestu vyhoštění z území nebo pravomocné rozhodnutí o správním vyhoštění."
+          "text": "Policie vydá rozhodnutí o odepření vstupu, jestliže odepře vstup na území občanu Evropské unie z důvodů uvedených v odstavci 3 písm. a). Obdobně policie postupuje i v případě rodinného příslušníka občana Evropské unie, pokud rodinný příslušník tohoto občana Evropské unie doprovází nebo pokud rodinný příslušník prokáže, že tento občan Evropské unie pobývá na území. Rozhodnutí o odepření vstupu se nevydá, je-li důvodem odepření vstupu pravomocné rozhodnutí soudu o trestu vyhoštění z území nebo pravomocné rozhodnutí o správním vyhoštění.",
+          "sourceFragmentId": 4237933
         },
         {
           "anchor": "par_9/odst_5",
           "path": "cast_1/hlava_2/par_9/odst_5",
           "parentAnchor": "par_9",
-          "order": 18,
+          "order": 27,
           "type": "Odstavec_Dc",
           "label": "(5)",
-          "text": "Cizinec, kterému byl odepřen vstup na území, je povinen bez zbytečného odkladu vycestovat zpět do zahraničí, není-li dále stanoveno jinak."
+          "text": "Cizinec, kterému byl odepřen vstup na území, je povinen bez zbytečného odkladu vycestovat zpět do zahraničí, není-li dále stanoveno jinak.",
+          "sourceFragmentId": 4237943
         },
         {
           "anchor": "par_9/odst_6",
           "path": "cast_1/hlava_2/par_9/odst_6",
           "parentAnchor": "par_9",
-          "order": 19,
+          "order": 28,
           "type": "Odstavec_Dc",
           "label": "(6)",
-          "text": "Nelze-li cizince, kterému byl na mezinárodním letišti odepřen vstup na území, dopravit neprodleně z tohoto letiště zpět do zahraničí, zajistí policie dopravu cizince na jiné mezinárodní letiště, z něhož bude neprodleně dopraven zpět do zahraničí. Nelze-li cizince podle věty první dopravit neprodleně zpět do zahraničí ani z jiného mezinárodního letiště a není-li na mezinárodním letišti, na kterém mu byl odepřen vstup na území, zajištěna podle zákona o ochraně státních hranic místnost pro osoby, kterým byl odepřen vstup na území, zajistí policie dopravu cizince na jiné vhodné mezinárodní letiště, na němž je taková místnost zajištěna, a popřípadě pro účely jeho vycestování z území na mezinárodní letiště, z něhož bude dopraven zpět do zahraničí."
+          "text": "Nelze-li cizince, kterému byl na mezinárodním letišti odepřen vstup na území, dopravit neprodleně z tohoto letiště zpět do zahraničí, zajistí policie dopravu cizince na jiné mezinárodní letiště, z něhož bude neprodleně dopraven zpět do zahraničí. Nelze-li cizince podle věty první dopravit neprodleně zpět do zahraničí ani z jiného mezinárodního letiště a není-li na mezinárodním letišti, na kterém mu byl odepřen vstup na území, zajištěna podle zákona o ochraně státních hranic místnost pro osoby, kterým byl odepřen vstup na území, zajistí policie dopravu cizince na jiné vhodné mezinárodní letiště, na němž je taková místnost zajištěna, a popřípadě pro účely jeho vycestování z území na mezinárodní letiště, z něhož bude dopraven zpět do zahraničí.",
+          "sourceFragmentId": 4251581
         },
         {
           "anchor": "par_9/odst_7",
           "path": "cast_1/hlava_2/par_9/odst_7",
           "parentAnchor": "par_9",
-          "order": 20,
+          "order": 29,
           "type": "Odstavec_Dc",
           "label": "(7)",
-          "text": "Cizinec uvedený v odstavci 6 je oprávněn setrvat na území pouze po dobu nezbytně nutnou; setrvání na území se nepovažuje za pobyt podle tohoto zákona. Pro účely převozu cizince na mezinárodní letiště a rozsahu oprávnění policie se na takového cizince hledí jako na cizince zajištěného podle hlavy XI."
+          "text": "Cizinec uvedený v odstavci 6 je oprávněn setrvat na území pouze po dobu nezbytně nutnou; setrvání na území se nepovažuje za pobyt podle tohoto zákona. Pro účely převozu cizince na mezinárodní letiště a rozsahu oprávnění policie se na takového cizince hledí jako na cizince zajištěného podle hlavy XI.",
+          "sourceFragmentId": 4251583
         }
       ]
     }

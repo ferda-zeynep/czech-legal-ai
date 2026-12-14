@@ -17,6 +17,19 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/ingest:
+    dependencies:
+      '@czech-legal-ai/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.5
+        version: 24.19.5
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/mcp-server:
     dependencies:
       '@czech-legal-ai/core':
