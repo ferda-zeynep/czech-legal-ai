@@ -46,7 +46,7 @@ test("§ 9 odst. 1 písm. a) returns only that letter", async () => {
 });
 
 test("unknown law, paragraph and date give clear errors", async () => {
-  await assert.rejects(getProvision(store, { law: "89/2012", paragraph: "1" }), /not in the database/);
+  await assert.rejects(getProvision(store, { law: "999/2099", paragraph: "1" }), /not in the database/);
   await assert.rejects(getProvision(store, { law: "326/1999", paragraph: "999", date: DATE }), /par_999 was not found/);
   await assert.rejects(getProvision(store, { law: "326/1999", paragraph: "9", date: "2001-01-01" }), /No version/);
 });
