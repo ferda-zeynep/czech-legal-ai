@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ask a question — Czech Legal AI (demo)</title>
+  <meta name="description" content="Ask a question about Czech law in English. Answers cite the official text of Czech laws from e-Sbírka." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card-bg: #111827;
+      --card-border: #1f2937;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --link: #60a5fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    header {
+      padding: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+    .logo span { color: var(--primary); }
+    .badge {
+      font-size: 0.75rem; font-weight: 600;
+      background: rgba(59, 130, 246, 0.15); color: var(--link);
+      padding: 4px 10px; border-radius: 9999px; border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -0.02em; margin: 48px 0 12px; }
+    .lead { color: var(--text-muted); margin-bottom: 28px; }
+    .laws { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
+    .laws strong { color: var(--text); font-weight: 600; }
+    form { display: flex; flex-direction: column; gap: 12px; }
+    textarea {
+      width: 100%; min-height: 110px; resize: vertical;
+      background: var(--card-bg); color: var(--text);
+      border: 1px solid var(--card-border); border-radius: 10px;
+      padding: 14px 16px; font: inherit; font-size: 1rem;
+    }
+    textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .hint { color: var(--text-muted); font-size: 0.85rem; }
+    button {
+      background: var(--primary); color: #fff; font: inherit; font-weight: 600;
+      border: 0; border-radius: 8px; padding: 11px 22px; cursor: pointer;
+    }
+    button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: 0.5; cursor: wait; }
+    .examples { margin: 20px 0 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .examples button {
+      background: transparent; color: var(--text-muted); font-weight: 500; font-size: 0.85rem;
+      border: 1px solid var(--card-border); padding: 6px 12px; border-radius: 9999px;
+    }
+    .examples button:hover { color: var(--text); border-color: var(--text-muted); background: transparent; }
+    #status { margin: 28px 0 0; color: var(--text-muted); font-size: 0.92rem; min-height: 1.4em; }
+    #status .step::before { content: "• "; color: var(--primary); }
+    #status.working .step:last-child::after { content: " …"; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: 0.2; } }
+    .answer {
+      margin: 20px 0 0; padding: 24px 26px;
+      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px;
+    }
+    .answer p, .answer ul, .answer ol { margin: 0 0 12px; }
+    .answer ul, .answer ol { padding-left: 22px; }
+    .answer li { margin-bottom: 6px; }
+    .answer h3, .answer h4 { font-size: 1rem; margin: 18px 0 8px; }
+    .answer a, .sources a { color: var(--link); }
+    .answer code { background: #0b0f17; padding: 1px 5px; border-radius: 4px; }
+    .error { border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .sources { margin: 18px 0 0; font-size: 0.9rem; color: var(--text-muted); }
+    .sources h2 { font-size: 0.95rem; color: var(--text); margin-bottom: 8px; }
+    .sources li { margin: 0 0 6px 18px; }
+    .disclaimer {
+      margin: 40px 0 48px; padding: 18px 20px;
+      background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 8px; color: #fca5a5; font-size: 0.85rem;
+    }
+    footer {
+      border-top: 1px solid var(--card-border); padding: 28px 0;
+      color: var(--text-muted); font-size: 0.85rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    footer a { color: var(--text); text-decoration: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="logo" href="/">Czech Legal <span>AI</span></a>
+      <span class="badge">Demo</span>
+    </header>
+
+    <h1>Ask a question about Czech law</h1>
+    <p class="lead">Write in English (or your own language). The assistant searches the official Czech text of the law, reads the relevant paragraphs and answers with links to the exact sections on e-Sbírka, the government's Collection of Laws.</p>
+    <p class="laws">This demo covers three laws: <strong>residence of foreigners</strong> (Act 326/1999 Sb.), the <strong>Civil Code</strong> for rent, contracts and family (Act 89/2012 Sb.) and <strong>minor offences and fines</strong> (Act 250/2016 Sb.).</p>
+
+    <form id="ask">
+      <textarea id="question" name="question" maxlength="1000" required
+        placeholder="e.g. My application for a long-term residence permit was refused. Can I appeal, and how long do I have?"></textarea>
+      <div class="row">
+        <span class="hint">Don't include names or personal details.</span>
+        <button type="submit" id="submit">Ask</button>
+      </div>
+    </form>
+
+    <div class="examples" aria-label="Example questions">
+      <button type="button">My residence permit application was refused. Can I appeal?</button>
+      <button type="button">How much deposit can my landlord ask for, and when must it be returned?</button>
+      <button type="button">How much notice does my landlord have to give to end my lease?</button>
+      <button type="button">What happens if I don't report my change of address as a foreigner?</button>
+    </div>
+
+    <div id="status" aria-live="polite"></div>
+    <div id="answer" class="answer" hidden></div>
+    <div id="sources" class="sources" hidden>
+      <h2>Sections of law the assistant read</h2>
+      <ul id="source-list"></ul>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Legal information, not legal advice.</strong> Answers are generated by AI from the consolidated texts published on e-Sbírka and may be incomplete or wrong. Only the text promulgated in the Collection of Laws is legally binding. For a decision about your own situation, check the linked sources and talk to a lawyer or an organisation that helps foreigners.
+    </div>
+
+    <footer>
+      <div>Czech Legal AI · open source · <a href="https://github.com/ferda-zeynep/czech-legal-ai">GitHub</a></div>
+      <div>Questions are sent to Anthropic's Claude to write the answer.</div>
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById("ask");
+    const questionEl = document.getElementById("question");
+    const submitBtn = document.getElementById("submit");
+    const statusEl = document.getElementById("status");
+    const answerEl = document.getElementById("answer");
+    const sourcesEl = document.getElementById("sources");
+    const sourceList = document.getElementById("source-list");
+
+    document.querySelectorAll(".examples button").forEach((b) =>
+      b.addEventListener("click", () => {
+        questionEl.value = b.textContent;
+        form.requestSubmit();
+      }),
+    );
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    }
+
+    // Small, safe Markdown: escape everything, then allow bold, italics, code, https links, lists, headings.
+    function inline(s) {
+      return escapeHtml(s)
+        .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`)
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+        .replace(/`([^`]+)`/g, "<code>$1</code>");
+    }
+    function renderMarkdown(md) {
+      const out = [];
+      let list = null;
+      const closeList = () => { if (list) { out.push(`</${list}>`); list = null; } };
+      for (const raw of md.split("\n")) {
+        const line = raw.trimEnd();
+        let m;
+        if (!line.trim()) { closeList(); continue; }
+        if ((m = line.match(/^#{1,6}\s+(.*)/))) { closeList(); out.push(`<h3>${inline(m[1])}</h3>`); continue; }
+        if ((m = line.match(/^\s*[-*]\s+(.*)/))) {
+          if (list !== "ul") { closeList(); out.push("<ul>"); list = "ul"; }
+          out.push(`<li>${inline(m[1])}</li>`); continue;
+        }
+        if ((m = line.match(/^\s*\d+[.)]\s+(.*)/))) {
+          if (list !== "ol") { closeList(); out.push("<ol>"); list = "ol"; }
+          out.push(`<li>${inline(m[1])}</li>`); continue;
+        }
+        closeList();
+        out.push(`<p>${inline(line)}</p>`);
+      }
+      closeList();
+      return out.join("");
+    }
+
+    function addStep(text) {
+      const div = document.createElement("div");
+      div.className = "step";
+      div.textContent = text;
+      statusEl.appendChild(div);
+    }
+    function showError(text) {
+      answerEl.hidden = false;
+      answerEl.classList.add("error");
+      answerEl.textContent = text;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const question = questionEl.value.trim();
+      if (!question) return;
+      submitBtn.disabled = true;
+      statusEl.innerHTML = "";
+      statusEl.classList.add("working");
+      answerEl.hidden = true;
+      answerEl.classList.remove("error");
+      sourcesEl.hidden = true;
+      sourceList.innerHTML = "";
+
+      try {
+        const res = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ question }),
+        });
+        if (!res.ok || !res.body) {
+          const err = await res.json().catch(() => ({}));
+          showError(err.error || "Something went wrong. Please try again.");
+          return;
+        }
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          let nl;
+          while ((nl = buffer.indexOf("\n")) >= 0) {
+            const line = buffer.slice(0, nl).trim();
+            buffer = buffer.slice(nl + 1);
+            if (!line) continue;
+            const ev = JSON.parse(line);
+            if (ev.type === "status") addStep(ev.text);
+            else if (ev.type === "error") showError(ev.text);
+            else if (ev.type === "answer") {
+              answerEl.hidden = false;
+              answerEl.innerHTML = renderMarkdown(ev.text);
+              for (const s of ev.sources) {
+                const li = document.createElement("li");
+                const a = document.createElement("a");
+                a.href = s.url;
+                a.target = "_blank";
+                a.rel = "noopener";
+                a.textContent = s.citation;
+                li.appendChild(a);
+                li.appendChild(document.createTextNode(`${s.heading ? ` (${s.heading})` : ""}, version in force from ${s.versionDate}`));
+                sourceList.appendChild(li);
+              }
+              sourcesEl.hidden = ev.sources.length === 0;
+            }
+          }
+        }
+      } catch {
+        showError("Connection lost. Please try again.");
+      } finally {
+        submitBtn.disabled = false;
+        statusEl.classList.remove("working");
+      }
+    });
+  </script>
+</body>
+</html>

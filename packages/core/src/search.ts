@@ -239,6 +239,14 @@ export class ProvisionSearch {
 
   constructor(private readonly store: ProvisionStore) {}
 
+  /**
+   * Builds the index for one law version now, synchronously, from provisions already in memory.
+   * The web Worker calls this at startup, so the first question does not pay for indexing.
+   */
+  preload(act: Act, versionDate: string, nodes: Provision[]): void {
+    this.docsCache.set(`${act.id}@${versionDate}`, Promise.resolve(buildDocs(act, versionDate, nodes)));
+  }
+
   private docsFor(act: Act, versionDate: string): Promise<Doc[]> {
     const key = `${act.id}@${versionDate}`;
     let p = this.docsCache.get(key);

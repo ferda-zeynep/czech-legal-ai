@@ -6,7 +6,9 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./portable": { "types": "./dist/portable.d.ts", "workerd": "./src/portable.ts", "default": "./dist/portable.js" },
+    "./data/acts/*": "./data/acts/*"
   },
   "files": ["dist", "data"],
   "scripts": {
