@@ -127,7 +127,8 @@ const ENGLISH_TO_CZECH: Record<string, string> = {
   offence: "přestupek", offense: "přestupek", offences: "přestupek", offenses: "přestupek", misdemeanor: "přestupek",
   rent: "nájem", rental: "nájem", rented: "nájem", renting: "nájem", lease: "nájem", tenancy: "nájem",
   landlord: "pronajímatel", tenant: "nájemce",
-  deposit: "jistota", security: "jistota",
+  // "security" alone is usually state security in 326/1999; "security deposit" is joined in tokenizeQuery
+  deposit: "jistota", security: "bezpečnost",
   notice: "výpověď", termination: "výpověď", terminate: "výpověď", terminated: "výpověď", eviction: "výpověď", evicted: "výpověď",
   contract: "smlouva", agreement: "smlouva",
   apartment: "bytu bydlení", flat: "bytu bydlení", housing: "bydlení", accommodation: "ubytování",
@@ -157,12 +158,20 @@ const ENGLISH_TO_CZECH: Record<string, string> = {
   decision: "rozhodnutí", court: "soud",
 };
 
+/** English phrases whose meaning differs from their words, read as one word before mapping */
+const ENGLISH_PHRASES: Array<[RegExp, string]> = [
+  [/long[- ]term/gi, "longterm"],
+  [/self[- ]employed/gi, "selfemployed"],
+  [/security[- ]deposits?/gi, "deposit"],
+];
+
 /**
  * Query -> search stems. English words found in ENGLISH_TO_CZECH are swapped for Czech,
  * other English filler words are dropped, anything else is read as Czech.
  */
 export function tokenizeQuery(query: string): string[] {
-  const words = fold(query.replace(/long[- ]term/gi, "longterm").replace(/self[- ]employed/gi, "selfemployed")).match(/[a-z0-9]+/g) ?? [];
+  const joined = ENGLISH_PHRASES.reduce((q, [pattern, word]) => q.replace(pattern, word), query);
+  const words = fold(joined).match(/[a-z0-9]+/g) ?? [];
   const czech = words.map((w) => ENGLISH_TO_CZECH[w] ?? (ENGLISH_STOPWORDS.has(w) ? "" : w)).join(" ");
   return [...new Set(tokenize(czech))];
 }

@@ -26,6 +26,12 @@ test("English questions turn into Czech stems", () => {
   assert.deepEqual(tokenizeQuery("zamítnutí žádosti"), ["zamit", "zados"]);
 });
 
+test("'security' is state security unless it is a security deposit", () => {
+  assert.deepEqual(tokenizeQuery("security"), ["bezpe"]);
+  assert.deepEqual(tokenizeQuery("landlord kept my security deposit"), tokenizeQuery("landlord kept my deposit"));
+  assert.ok(tokenizeQuery("Security-deposits").includes("jisto"));
+});
+
 /** Two tiny made-up laws, enough to check ranking and filters */
 class MemoryStore implements ProvisionStore {
   private acts: Record<string, Act> = {
