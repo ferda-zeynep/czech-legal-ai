@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Act, ActId, ActVersion, Provision, ProvisionStore } from "./types.js";
@@ -40,6 +40,15 @@ export class JsonFileStore implements ProvisionStore {
     }
     this.cache.set(actId, file);
     return file;
+  }
+
+  /** "sb-1999-326.json" -> "sb/1999/326" for every file in the data folder */
+  async listActIds(): Promise<ActId[]> {
+    const files = await readdir(this.dataDir);
+    return files
+      .filter((f) => /^[a-z]+-\d{4}-\d+\.json$/.test(f))
+      .map((f) => f.slice(0, -".json".length).replaceAll("-", "/"))
+      .sort();
   }
 
   async getAct(actId: ActId) {

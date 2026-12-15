@@ -1,0 +1,215 @@
+import { CONSOLIDATED_TEXT_DISCLAIMER, ESBIRKA_BASE_URL, formatCitation, parseActId, pickVersion, renderSubtree } from "./provisions.js";
+import type { Act, ActId, Provision, ProvisionStore } from "./types.js";
+
+export interface SearchInput {
+  /** Words to look for, best in Czech, e.g. "zamítnutí žádosti o povolení k pobytu" */
+  query: string;
+  /** Only search this law ("326/1999"); all laws when missing */
+  law?: string;
+  /** Date the text must be valid on, YYYY-MM-DD. Defaults to today. */
+  date?: string;
+  /** Most hits to return. Default 10. */
+  limit?: number;
+}
+
+export interface SearchHit {
+  actId: ActId;
+  /** Paragraph anchor, e.g. "par_9" */
+  anchor: string;
+  /** "§ 9 zákona č. 326/1999 Sb." */
+  citation: string;
+  heading?: string;
+  actTitle: string;
+  url: string;
+  versionDate: string;
+  score: number;
+  /** Query words (folded stems) found in the paragraph */
+  matched: string[];
+  /** The subsection that matches best, shortened */
+  snippet: string;
+  /** Anchor of the snippet's subsection, for a follow-up get_provision */
+  snippetAnchor: string;
+}
+
+export interface SearchResult {
+  query: string;
+  /** Query stems actually searched for */
+  terms: string[];
+  hits: SearchHit[];
+  disclaimer: string;
+}
+
+// ---------------------------------------------------------------- text
+
+/** Common Czech words that carry no meaning for search (already without diacritics). */
+const STOPWORDS = new Set(
+  (
+    "a aby aj ale ani ano asi az bez bude budou by byl byla byli bylo byt ci co coz da do ho i jak jake jako je jeho jej jeji jejich jen jenz " +
+    "ji jich jim jine jiz jsem jsou k kde kdo kdy kdyz ke ktera ktere kteri ktery kterou ma maji mezi mi mit mu na nad nebo neni nez ni nic " +
+    "o od on ona oni ono pak po pod podle pokud pouze pri pro proti s se si sice svuj ta tak take tam te tedy ten tento teto tim tito to " +
+    "tohoto tom tomto toto tu ty u uz v ve vsak z za ze zda zde"
+  ).split(" "),
+);
+
+/** Lower case, no diacritics: "Zamítnutí" -> "zamitnuti" */
+export function fold(text: string): string {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
+
+/** Czech inflects word endings; the first 5 letters are a simple, robust stem ("pobytu", "pobytem" -> "pobyt"). */
+const STEM_LENGTH = 5;
+
+/** Text -> search stems, stopwords and one-letter words left out. */
+export function tokenize(text: string): string[] {
+  const words = fold(text).match(/[a-z0-9]+/g) ?? [];
+  return words.filter((w) => w.length > 1 && !STOPWORDS.has(w)).map((w) => (/^\d/.test(w) ? w : w.slice(0, STEM_LENGTH)));
+}
+
+// ---------------------------------------------------------------- index
+
+interface Doc {
+  actId: ActId;
+  act: Act;
+  versionDate: string;
+  anchor: string;
+  heading?: string;
+  /** Term -> weighted count; heading words count more */
+  tf: Map<string, number>;
+  length: number;
+  /** Subsections (or the paragraph itself) for snippets */
+  parts: Array<{ anchor: string; text: string; terms: Set<string> }>;
+}
+
+const HEADING_WEIGHT = 3;
+const BM25_K1 = 1.2;
+const BM25_B = 0.75;
+
+function buildDocs(act: Act, versionDate: string, nodes: Provision[]): Doc[] {
+  const byPar = new Map<string, Provision[]>();
+  for (const n of nodes) {
+    const top = n.anchor.split("/")[0];
+    let list = byPar.get(top);
+    if (!list) byPar.set(top, (list = []));
+    list.push(n);
+  }
+  const docs: Doc[] = [];
+  for (const [anchor, list] of byPar) {
+    const root = list.find((n) => n.anchor === anchor);
+    const tf = new Map<string, number>();
+    let length = 0;
+    const add = (term: string, w: number) => {
+      tf.set(term, (tf.get(term) ?? 0) + w);
+      length += w;
+    };
+    if (root?.heading) for (const t of tokenize(root.heading)) add(t, HEADING_WEIGHT);
+    for (const n of list) for (const t of tokenize(n.text)) add(t, 1);
+    if (length === 0) continue;
+
+    // Snippet parts: each direct child (subsection), or the paragraph itself when it has none
+    const childAnchors = [...new Set(list.filter((n) => n.anchor !== anchor).map((n) => n.anchor.split("/").slice(0, 2).join("/")))];
+    const partAnchors = childAnchors.length ? childAnchors : [anchor];
+    const parts = partAnchors.map((a) => {
+      const text = renderSubtree(list, a).replace(/\s+/g, " ").trim();
+      return { anchor: a, text, terms: new Set(tokenize(text)) };
+    });
+    docs.push({ actId: act.id, act, versionDate, anchor, heading: root?.heading, tf, length, parts });
+  }
+  return docs;
+}
+
+function shorten(text: string, terms: string[], max = 320): string {
+  if (text.length <= max) return text;
+  // Start near the first matching word, so the hit is visible
+  const folded = fold(text);
+  let pos = Math.min(...terms.map((t) => folded.search(new RegExp(`\\b${t}`))).filter((i) => i >= 0), text.length);
+  if (pos === text.length || pos < max / 3) pos = 0;
+  else pos = Math.max(0, text.lastIndexOf(" ", pos - 60) + 1);
+  const cut = text.slice(pos, pos + max);
+  return `${pos > 0 ? "… " : ""}${cut.slice(0, cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : cut.length)} …`;
+}
+
+/**
+ * Keyword search over paragraphs (§) of the stored laws, ranked with BM25.
+ * Indexes are built on first use and kept for the life of the object.
+ */
+export class ProvisionSearch {
+  private docsCache = new Map<string, Promise<Doc[]>>();
+
+  constructor(private readonly store: ProvisionStore) {}
+
+  private docsFor(act: Act, versionDate: string): Promise<Doc[]> {
+    const key = `${act.id}@${versionDate}`;
+    let p = this.docsCache.get(key);
+    if (!p) {
+      p = this.store.getProvisions(act.id, versionDate).then((nodes) => buildDocs(act, versionDate, nodes));
+      this.docsCache.set(key, p);
+    }
+    return p;
+  }
+
+  async search(input: SearchInput): Promise<SearchResult> {
+    const date = input.date ?? new Date().toISOString().slice(0, 10);
+    const limit = Math.max(1, Math.min(input.limit ?? 10, 50));
+    const terms = [...new Set(tokenize(input.query))];
+    const result: SearchResult = { query: input.query, terms, hits: [], disclaimer: CONSOLIDATED_TEXT_DISCLAIMER };
+    if (!terms.length) return result;
+
+    const actIds = input.law ? [parseActId(input.law)] : await this.store.listActIds();
+    const docs: Doc[] = [];
+    for (const actId of actIds) {
+      const act = await this.store.getAct(actId);
+      if (!act) continue;
+      const version = pickVersion(await this.store.getVersions(actId), date);
+      if (version) docs.push(...(await this.docsFor(act, version.effectiveFrom)));
+    }
+    if (!docs.length) return result;
+
+    // BM25 across all searched laws together
+    const avgLength = docs.reduce((s, d) => s + d.length, 0) / docs.length;
+    const idf = new Map(
+      terms.map((t) => {
+        const df = docs.filter((d) => d.tf.has(t)).length;
+        return [t, Math.log(1 + (docs.length - df + 0.5) / (df + 0.5))];
+      }),
+    );
+
+    const scored = docs
+      .map((doc) => {
+        let score = 0;
+        const matched: string[] = [];
+        for (const t of terms) {
+          const f = doc.tf.get(t);
+          if (!f) continue;
+          matched.push(t);
+          score += (idf.get(t)! * f * (BM25_K1 + 1)) / (f + BM25_K1 * (1 - BM25_B + (BM25_B * doc.length) / avgLength));
+        }
+        // Paragraphs that contain more of the query's words rank higher
+        score *= 0.5 + matched.length / terms.length;
+        return { doc, score, matched };
+      })
+      .filter((s) => s.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, limit);
+
+    result.hits = scored.map(({ doc, score, matched }) => {
+      const best = doc.parts
+        .map((p) => ({ p, n: matched.reduce((c, t) => c + (p.terms.has(t) ? 1 : 0), 0) }))
+        .sort((a, b) => b.n - a.n)[0].p;
+      const [, year, number] = doc.actId.split("/");
+      return {
+        actId: doc.actId,
+        anchor: doc.anchor,
+        citation: formatCitation(doc.act, doc.anchor),
+        heading: doc.heading,
+        actTitle: doc.act.shortTitle ?? doc.act.title,
+        url: `${ESBIRKA_BASE_URL}/sb/${year}/${number}/${doc.versionDate}#${doc.anchor}`,
+        versionDate: doc.versionDate,
+        score: Math.round(score * 100) / 100,
+        matched,
+        snippet: shorten(best.text, matched),
+        snippetAnchor: best.anchor,
+      };
+    });
+    return result;
+  }
+}

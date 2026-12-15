@@ -71,6 +71,8 @@ export interface Provision {
 
 /** Where provisions come from: a JSON fixture today, SQLite/D1 later. */
 export interface ProvisionStore {
+  /** Every act the store holds */
+  listActIds(): Promise<ActId[]>;
   getAct(actId: ActId): Promise<Act | undefined>;
   getVersions(actId: ActId): Promise<ActVersion[]>;
   getProvisions(actId: ActId, versionDate: string): Promise<Provision[]>;
