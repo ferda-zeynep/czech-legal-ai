@@ -56,13 +56,115 @@ export function fold(text: string): string {
   return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }
 
-/** Czech inflects word endings; the first 5 letters are a simple, robust stem ("pobytu", "pobytem" -> "pobyt"). */
+/**
+ * Word starts (folded) that mean the same thing for search, mapped to one stem.
+ * The law says "refuse" in several ways: zamítnout (reject), neudělit (not grant),
+ * nevydat (not issue), neprodloužit (not extend), odepřít (deny, e.g. entry). Some words also change their stem
+ * when inflected (nájem -> nájmu, vízum -> víza, dítě -> děti).
+ * Checked in order; the first match wins.
+ */
+const SYNONYMS: Array<[prefix: string, stem: string]> = [
+  ["zamit", "zamit"],
+  ["neudel", "zamit"],
+  ["odepr", "zamit"],
+  ["nevyda", "zamit"],
+  ["nevydan", "zamit"],
+  ["neprodlouz", "zamit"],
+  ["neprodluz", "zamit"],
+  ["najm", "najem"],
+  ["vizum", "vizum"],
+  ["viza", "vizum"],
+  ["vizem", "vizum"],
+  ["vizov", "vizum"],
+  ["dite", "dite"],
+  ["deti", "dite"],
+  ["detem", "dite"],
+  ["detmi", "dite"],
+  ["prestup", "prestup"],
+];
+
+/**
+ * Czech inflects word endings. The stem is the word without its final vowels, cut to 5 letters:
+ * "pobytu", "pobytem" -> "pobyt"; "karta", "karty" -> "kart".
+ */
 const STEM_LENGTH = 5;
+
+function stem(word: string): string {
+  if (/^\d/.test(word)) return word;
+  for (const [prefix, s] of SYNONYMS) if (word.startsWith(prefix)) return s;
+  const bare = word.replace(/[aeiouy]+$/, "");
+  return (bare.length >= 2 ? bare : word).slice(0, STEM_LENGTH);
+}
 
 /** Text -> search stems, stopwords and one-letter words left out. */
 export function tokenize(text: string): string[] {
   const words = fold(text).match(/[a-z0-9]+/g) ?? [];
-  return words.filter((w) => w.length > 1 && !STOPWORDS.has(w)).map((w) => (/^\d/.test(w) ? w : w.slice(0, STEM_LENGTH)));
+  return words.filter((w) => w.length > 1 && !STOPWORDS.has(w)).map(stem);
+}
+
+/** English words that carry no meaning for search */
+const ENGLISH_STOPWORDS = new Set(
+  (
+    "a an the my me i im ive we our you your he she they it its is are was were be been being am do does did done have has had " +
+    "of to in on at for with from by about into as or and but if not no can could should would will shall may might must " +
+    "what when where which who whom why how that this these those there here so than then too very just also get got"
+  ).split(" "),
+);
+
+/**
+ * Common English words in foreigners' questions -> Czech legal words.
+ * The model calling the tool should translate the question itself; this is a safety net
+ * for English that reaches the tool anyway.
+ */
+const ENGLISH_TO_CZECH: Record<string, string> = {
+  residence: "pobyt", resident: "pobyt", stay: "pobyt",
+  permit: "povolení", permission: "povolení", license: "povolení", licence: "povolení",
+  refused: "zamítnutí", refusal: "zamítnutí", refuse: "zamítnutí", rejected: "zamítnutí", rejection: "zamítnutí",
+  reject: "zamítnutí", denied: "zamítnutí", denial: "zamítnutí", deny: "zamítnutí", declined: "zamítnutí",
+  visa: "vízum", visas: "vízum",
+  appeal: "odvolání", appeals: "odvolání", appealed: "odvolání",
+  fine: "pokuta", fined: "pokuta", fines: "pokuta", penalty: "pokuta", penalties: "pokuta", sanction: "pokuta",
+  offence: "přestupek", offense: "přestupek", offences: "přestupek", offenses: "přestupek", misdemeanor: "přestupek",
+  rent: "nájem", rental: "nájem", rented: "nájem", renting: "nájem", lease: "nájem", tenancy: "nájem",
+  landlord: "pronajímatel", tenant: "nájemce",
+  deposit: "jistota", security: "jistota",
+  notice: "výpověď", termination: "výpověď", terminate: "výpověď", terminated: "výpověď", eviction: "výpověď", evicted: "výpověď",
+  contract: "smlouva", agreement: "smlouva",
+  apartment: "bytu bydlení", flat: "bytu bydlení", housing: "bydlení", accommodation: "ubytování",
+  employment: "zaměstnání", job: "zaměstnání", work: "zaměstnání", working: "zaměstnání",
+  employee: "zaměstnanec", employer: "zaměstnavatel", card: "karta",
+  business: "podnikání", entrepreneur: "podnikání", selfemployed: "podnikání", trade: "živnost",
+  study: "studium", studies: "studium", student: "studium", studying: "studium",
+  family: "rodina", reunification: "soužití rodiny",
+  marriage: "manželství", married: "manželství", spouse: "manžel", wife: "manželka", husband: "manžel",
+  child: "dítě", children: "dítě", kid: "dítě", kids: "dítě",
+  divorce: "rozvod", divorced: "rozvod",
+  permanent: "trvalý", temporary: "přechodný", longterm: "dlouhodobý", long: "dlouhodobý",
+  expulsion: "vyhoštění", expelled: "vyhoštění", deport: "vyhoštění", deported: "vyhoštění", deportation: "vyhoštění",
+  asylum: "azyl", refugee: "azyl",
+  citizen: "občan", citizenship: "občanství",
+  application: "žádost", apply: "žádost", applied: "žádost", request: "žádost",
+  extension: "prodloužení", extend: "prodloužení", renew: "prodloužení", renewal: "prodloužení",
+  cancel: "zrušení", cancelled: "zrušení", canceled: "zrušení", cancellation: "zrušení", revoked: "zrušení", revocation: "zrušení",
+  entry: "vstup", enter: "vstup", border: "vstup",
+  police: "policie", ministry: "ministerstvo",
+  foreigner: "cizinec", foreigners: "cizinec", foreign: "cizinec", alien: "cizinec",
+  insurance: "pojištění", health: "zdravotní",
+  passport: "cestovní doklad", document: "doklad", documents: "doklad",
+  deadline: "lhůta", time: "lhůta", days: "dnů",
+  damage: "škoda", damages: "škoda", compensation: "náhrada",
+  inheritance: "dědictví", property: "vlastnictví", debt: "dluh", loan: "zápůjčka",
+  decision: "rozhodnutí", court: "soud",
+};
+
+/**
+ * Query -> search stems. English words found in ENGLISH_TO_CZECH are swapped for Czech,
+ * other English filler words are dropped, anything else is read as Czech.
+ */
+export function tokenizeQuery(query: string): string[] {
+  const words = fold(query.replace(/long[- ]term/gi, "longterm").replace(/self[- ]employed/gi, "selfemployed")).match(/[a-z0-9]+/g) ?? [];
+  const czech = words.map((w) => ENGLISH_TO_CZECH[w] ?? (ENGLISH_STOPWORDS.has(w) ? "" : w)).join(" ");
+  return [...new Set(tokenize(czech))];
 }
 
 // ---------------------------------------------------------------- index
@@ -150,7 +252,7 @@ export class ProvisionSearch {
   async search(input: SearchInput): Promise<SearchResult> {
     const date = input.date ?? new Date().toISOString().slice(0, 10);
     const limit = Math.max(1, Math.min(input.limit ?? 10, 50));
-    const terms = [...new Set(tokenize(input.query))];
+    const terms = tokenizeQuery(input.query);
     const result: SearchResult = { query: input.query, terms, hits: [], disclaimer: CONSOLIDATED_TEXT_DISCLAIMER };
     if (!terms.length) return result;
 

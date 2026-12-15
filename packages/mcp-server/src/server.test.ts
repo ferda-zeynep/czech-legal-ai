@@ -65,3 +65,14 @@ test("search_provisions says so when nothing matches", async () => {
   assert.match(text, /^No paragraphs found/);
   await client.close();
 });
+
+test("search_provisions handles an English question", async () => {
+  const client = await connect();
+  const res = await client.callTool({
+    name: "search_provisions",
+    arguments: { query: "refused entry at the border", law: "326/1999", date: "2026-12-14" },
+  });
+  const text = (res.content as Array<{ type: string; text: string }>)[0].text;
+  assert.match(text, /§ 9 zákona č\. 326\/1999 Sb\./);
+  await client.close();
+});

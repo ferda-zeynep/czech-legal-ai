@@ -62,15 +62,21 @@ export function createServer(store: ProvisionStore = new JsonFileStore()): McpSe
       title: "Search Czech laws for relevant paragraphs",
       description:
         "Keyword search over the paragraphs (§) of the Czech laws in the database: " +
-        "326/1999 (residence of foreign nationals), 89/2012 (Civil Code) and 250/2016 (liability for minor offences). " +
-        "The laws are in Czech, so turn the user's question into Czech legal keywords first: " +
-        'e.g. "my residence permit was refused" -> "zamítnutí žádosti povolení k pobytu"; ' +
-        '"appeal" -> "odvolání"; "permanent residence" -> "trvalý pobyt". Diacritics and word endings do not matter. ' +
-        "Try a few different keyword sets if the first one finds little. " +
+        "326/1999 (residence of foreign nationals: visas, residence permits, employee cards, expulsion), " +
+        "89/2012 (Civil Code: rent, contracts, family, property) and 250/2016 (minor offences and fines). " +
+        "The laws are in Czech. Users usually ask in English: translate the question into Czech legal keywords " +
+        "before calling this tool, and leave out filler words. Examples: " +
+        '"my residence permit was refused" -> "zamítnutí povolení k pobytu"; ' +
+        '"long-term visa refused" -> "neudělení dlouhodobého víza"; ' +
+        '"can my landlord keep my deposit" -> "pronajímatel jistota nájem"; ' +
+        '"appeal against the decision" -> "odvolání rozhodnutí"; "fine from the police" -> "pokuta přestupek policie". ' +
+        "Diacritics and word endings do not matter, and refusal words (zamítnutí, neudělení, nevydání, neprodloužení, odepření) " +
+        "are treated as one. Common English words are also mapped to Czech as a fallback, but Czech keywords give better results. " +
+        "If the first search finds little, try two or three other keyword sets (synonyms, narrower or broader terms). " +
         "Returns ranked paragraphs with citation, heading, a short excerpt and an e-Sbírka link. " +
-        "Then read the full text of the relevant ones with get_provision before answering.",
+        "Then read the full text of the relevant ones with get_provision before answering, and cite them.",
       inputSchema: {
-        query: z.string().min(1).describe('Czech keywords, e.g. "zamítnutí žádosti o povolení k dlouhodobému pobytu"'),
+        query: z.string().min(1).describe('Czech keywords, e.g. "zamítnutí žádosti o povolení k dlouhodobému pobytu" (English works as a fallback)'),
         law: z.string().optional().describe('Only search this law, e.g. "326/1999". Searches all laws when omitted.'),
         date: z
           .string()

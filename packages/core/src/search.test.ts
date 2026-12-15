@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { JsonFileStore } from "./json-store.js";
-import { fold, ProvisionSearch, tokenize } from "./search.js";
+import { fold, ProvisionSearch, tokenize, tokenizeQuery } from "./search.js";
 import type { Act, ActVersion, Provision, ProvisionStore } from "./types.js";
 
 const DATE = "2026-12-14";
@@ -10,7 +10,20 @@ test("fold and tokenize drop diacritics, stopwords and endings", () => {
   assert.equal(fold("Zamítnutí ŽÁDOSTI"), "zamitnuti zadosti");
   assert.deepEqual(tokenize("zamítnutí žádosti o povolení k pobytu"), ["zamit", "zados", "povol", "pobyt"]);
   assert.deepEqual(tokenize("pobyt pobytu pobytem"), ["pobyt", "pobyt", "pobyt"]);
+  assert.deepEqual(tokenize("karta karty kartu"), ["kart", "kart", "kart"]);
   assert.deepEqual(tokenize("§ 46 odst. 2"), ["46", "odst"]);
+});
+
+test("refusal verbs and irregular stems count as one word", () => {
+  assert.deepEqual(tokenize("zamítnutí neudělí nevydá neprodlouží"), ["zamit", "zamit", "zamit", "zamit"]);
+  assert.deepEqual(tokenize("neprodleně"), ["nepro"]); // "without delay", not a refusal
+  assert.deepEqual(tokenize("nájem nájmu vízum víza dítě děti"), ["najem", "najem", "vizum", "vizum", "dite", "dite"]);
+});
+
+test("English questions turn into Czech stems", () => {
+  assert.deepEqual(tokenizeQuery("My residence permit was refused"), ["pobyt", "povol", "zamit"]);
+  assert.deepEqual(tokenizeQuery("long-term visa appeal"), ["dlouh", "vizum", "odvol"]);
+  assert.deepEqual(tokenizeQuery("zamítnutí žádosti"), ["zamit", "zados"]);
 });
 
 /** Two tiny made-up laws, enough to check ranking and filters */
