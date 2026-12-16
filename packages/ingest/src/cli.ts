@@ -9,6 +9,11 @@ import { fetchActMeta, fetchFragments, type FragmentPage } from "./esbirka-api.j
 /** Short names we show next to the full title. Add an entry when adding an act. */
 const SHORT_TITLES: Record<string, string> = {
   "sb/1999/326": "zákon o pobytu cizinců",
+  "sb/2012/89": "občanský zákoník",
+  "sb/2016/250": "zákon o odpovědnosti za přestupky",
+  "sb/2006/262": "zákoník práce",
+  "sb/2004/435": "zákon o zaměstnanosti",
+  "sb/1997/48": "zákon o veřejném zdravotním pojištění",
 };
 
 const USAGE = `Usage: czech-legal-ai-ingest <law>... [options]

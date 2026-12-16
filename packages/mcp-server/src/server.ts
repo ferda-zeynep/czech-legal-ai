@@ -65,7 +65,10 @@ export function createServer(store: ProvisionStore, search: ProvisionSearch = ne
       description:
         "Keyword search over the paragraphs (§) of the Czech laws in the database: " +
         "326/1999 (residence of foreign nationals: visas, residence permits, employee cards, expulsion), " +
-        "89/2012 (Civil Code: rent, contracts, family, property) and 250/2016 (minor offences and fines). " +
+        "89/2012 (Civil Code: rent, contracts, family, property), 250/2016 (minor offences and fines), " +
+        "262/2006 (Labour Code: employment contracts, wages, working hours, holidays, dismissal), " +
+        "435/2004 (Employment Act: work permits, employment of foreigners, job seekers, unemployment benefits) and " +
+        "48/1997 (public health insurance: who is insured, contributions, covered care). " +
         "The laws are in Czech. Users usually ask in English: translate the question into Czech legal keywords " +
         "before calling this tool, and leave out filler words. Examples: " +
         '"my residence permit was refused" -> "zamítnutí povolení k pobytu"; ' +

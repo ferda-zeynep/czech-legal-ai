@@ -63,14 +63,9 @@ const FOLD_TABLE: Record<string, string> = {
 
 /** Lower case, no diacritics: "Zamítnutí" -> "zamitnuti" */
 export function fold(text: string): string {
-  return (
-    text
-      .toLowerCase()
-      .replace(/[^\x00-\x7f]/g, (c) => FOLD_TABLE[c] ?? c)
-      // Fallback for letters outside the table, where normalization works
-      .normalize("NFD")
-      .replace(/[̀-ͯ]/g, "")
-  );
+  const folded = text.toLowerCase().replace(/[^\x00-\x7f]/g, (c) => FOLD_TABLE[c] ?? c);
+  // Fallback for letters outside the table, where normalization works (skipped for plain text: it is slow)
+  return /[^\x00-\x7f]/.test(folded) ? folded.normalize("NFD").replace(/[̀-ͯ]/g, "") : folded;
 }
 
 /**
@@ -106,7 +101,16 @@ const SYNONYMS: Array<[prefix: string, stem: string]> = [
  */
 const STEM_LENGTH = 5;
 
+/** Word -> stem, remembered: the same few thousand words repeat across all laws, so indexing stays fast. */
+const stemCache = new Map<string, string>();
+
 function stem(word: string): string {
+  let s = stemCache.get(word);
+  if (s === undefined) stemCache.set(word, (s = computeStem(word)));
+  return s;
+}
+
+function computeStem(word: string): string {
   if (/^\d/.test(word)) return word;
   for (const [prefix, s] of SYNONYMS) if (word.startsWith(prefix)) return s;
   const bare = word.replace(/[aeiouy]+$/, "");
@@ -173,6 +177,18 @@ const ENGLISH_TO_CZECH: Record<string, string> = {
   damage: "škoda", damages: "škoda", compensation: "náhrada",
   inheritance: "dědictví", property: "vlastnictví", debt: "dluh", loan: "zápůjčka",
   decision: "rozhodnutí", court: "soud",
+  // work (Labour Code 262/2006, Employment Act 435/2004)
+  salary: "mzda plat", wage: "mzda", wages: "mzda", payslip: "mzda",
+  overtime: "přesčas", hours: "pracovní doba", shift: "směna",
+  vacation: "dovolená", holiday: "dovolená", holidays: "dovolená", leave: "dovolená",
+  dismissal: "výpověď", dismissed: "výpověď", fired: "výpověď", resign: "výpověď", quit: "výpověď",
+  probation: "zkušební doba", probationary: "zkušební doba",
+  unemployed: "uchazeč o zaměstnání", unemployment: "podpora v nezaměstnanosti", benefit: "podpora", benefits: "podpora",
+  agency: "agentura práce", office: "úřad",
+  // health insurance (48/1997)
+  insured: "pojištěnec", premium: "pojistné", contribution: "pojistné", contributions: "pojistné",
+  doctor: "lékař", hospital: "lůžková péče", treatment: "zdravotní péče", care: "péče",
+  sick: "nemoc", illness: "nemoc", pregnancy: "těhotenství", pregnant: "těhotenství",
 };
 
 /** English phrases whose meaning differs from their words, read as one word before mapping */
@@ -204,8 +220,10 @@ interface Doc {
   /** Term -> weighted count; heading words count more */
   tf: Map<string, number>;
   length: number;
-  /** Subsections (or the paragraph itself) for snippets */
-  parts: Array<{ anchor: string; text: string; terms: Set<string> }>;
+  /** The paragraph's provisions, for building snippet parts when the paragraph is a hit */
+  nodes: Provision[];
+  /** Subsections (or the paragraph itself) for snippets; built on first use, not at startup */
+  parts?: Array<{ anchor: string; text: string; terms: Set<string> }>;
 }
 
 const HEADING_WEIGHT = 3;
@@ -232,17 +250,22 @@ function buildDocs(act: Act, versionDate: string, nodes: Provision[]): Doc[] {
     if (root?.heading) for (const t of tokenize(root.heading)) add(t, HEADING_WEIGHT);
     for (const n of list) for (const t of tokenize(n.text)) add(t, 1);
     if (length === 0) continue;
-
-    // Snippet parts: each direct child (subsection), or the paragraph itself when it has none
-    const childAnchors = [...new Set(list.filter((n) => n.anchor !== anchor).map((n) => n.anchor.split("/").slice(0, 2).join("/")))];
-    const partAnchors = childAnchors.length ? childAnchors : [anchor];
-    const parts = partAnchors.map((a) => {
-      const text = renderSubtree(list, a).replace(/\s+/g, " ").trim();
-      return { anchor: a, text, terms: new Set(tokenize(text)) };
-    });
-    docs.push({ actId: act.id, act, versionDate, anchor, heading: root?.heading, tf, length, parts });
+    docs.push({ actId: act.id, act, versionDate, anchor, heading: root?.heading, tf, length, nodes: list });
   }
   return docs;
+}
+
+/** Snippet parts: each direct child (subsection), or the paragraph itself when it has none */
+function partsOf(doc: Doc): NonNullable<Doc["parts"]> {
+  if (doc.parts) return doc.parts;
+  const list = doc.nodes;
+  const childAnchors = [...new Set(list.filter((n) => n.anchor !== doc.anchor).map((n) => n.anchor.split("/").slice(0, 2).join("/")))];
+  const partAnchors = childAnchors.length ? childAnchors : [doc.anchor];
+  doc.parts = partAnchors.map((a) => {
+    const text = renderSubtree(list, a).replace(/\s+/g, " ").trim();
+    return { anchor: a, text, terms: new Set(tokenize(text)) };
+  });
+  return doc.parts;
 }
 
 function shorten(text: string, terms: string[], max = 320): string {
@@ -328,7 +351,7 @@ export class ProvisionSearch {
       .slice(0, limit);
 
     result.hits = scored.map(({ doc, score, matched }) => {
-      const best = doc.parts
+      const best = partsOf(doc)
         .map((p) => ({ p, n: matched.reduce((c, t) => c + (p.terms.has(t) ? 1 : 0), 0) }))
         .sort((a, b) => b.n - a.n)[0].p;
       const [, year, number] = doc.actId.split("/");

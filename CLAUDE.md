@@ -21,6 +21,8 @@
 - Rent / housing: Civil Code 89/2012 Sb.
 - Residence of foreigners: 326/1999 Sb.
 - Offences / fines: 250/2016 Sb.
+- Work: Labour Code 262/2006 Sb., Employment Act 435/2004 Sb. (work permits)
+- Health insurance: 48/1997 Sb.
 
 ## Tech stack
 
