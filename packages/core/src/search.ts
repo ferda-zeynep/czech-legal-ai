@@ -51,9 +51,26 @@ const STOPWORDS = new Set(
   ).split(" "),
 );
 
+/**
+ * Czech (and Slovak) letters with diacritics -> plain letters. An explicit table, because Unicode
+ * normalization did not fold "í" in the Cloudflare Worker runtime (search split "zamítnutí" into "zam", "tnut").
+ * One letter for one letter, so positions in the folded text match the original (snippets rely on it).
+ */
+const FOLD_TABLE: Record<string, string> = {
+  á: "a", ä: "a", č: "c", ď: "d", é: "e", ě: "e", í: "i", ĺ: "l", ľ: "l", ň: "n", ó: "o", ô: "o", ö: "o",
+  ŕ: "r", ř: "r", š: "s", ť: "t", ú: "u", ů: "u", ü: "u", ý: "y", ž: "z",
+};
+
 /** Lower case, no diacritics: "Zamítnutí" -> "zamitnuti" */
 export function fold(text: string): string {
-  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  return (
+    text
+      .toLowerCase()
+      .replace(/[^\x00-\x7f]/g, (c) => FOLD_TABLE[c] ?? c)
+      // Fallback for letters outside the table, where normalization works
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+  );
 }
 
 /**

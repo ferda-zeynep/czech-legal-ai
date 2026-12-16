@@ -14,6 +14,24 @@ test("fold and tokenize drop diacritics, stopwords and endings", () => {
   assert.deepEqual(tokenize("§ 46 odst. 2"), ["46", "odst"]);
 });
 
+test("fold works where Unicode normalization does nothing (as seen in the Cloudflare Worker)", () => {
+  const normalize = String.prototype.normalize;
+  String.prototype.normalize = function (this: string) {
+    return String(this);
+  };
+  try {
+    assert.equal(fold("Zamítnutí ŽÁDOSTI o povolení, řízení, dítě, ůčet"), "zamitnuti zadosti o povoleni, rizeni, dite, ucet");
+    assert.deepEqual(tokenize("zamítnutí žádosti o povolení k pobytu"), ["zamit", "zados", "povol", "pobyt"]);
+  } finally {
+    String.prototype.normalize = normalize;
+  }
+});
+
+test("fold keeps Czech text the same length, so snippet positions line up", () => {
+  const text = "Ministerstvo žádost o povolení k dlouhodobému pobytu zamítne";
+  assert.equal(fold(text).length, text.length);
+});
+
 test("refusal verbs and irregular stems count as one word", () => {
   assert.deepEqual(tokenize("zamítnutí neudělí nevydá neprodlouží"), ["zamit", "zamit", "zamit", "zamit"]);
   assert.deepEqual(tokenize("neprodleně"), ["nepro"]); // "without delay", not a refusal
