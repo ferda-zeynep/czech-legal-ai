@@ -4,6 +4,13 @@
   "private": true,
   "type": "module",
   "bin": { "czech-legal-ai-mcp": "./dist/index.js" },
+  "exports": {
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "workerd": "./src/server.ts",
+      "default": "./dist/server.js"
+    }
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",

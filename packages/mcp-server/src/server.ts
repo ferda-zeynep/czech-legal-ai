@@ -1,14 +1,18 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import {
   getProvision,
-  JsonFileStore,
   ProvisionNotFoundError,
   ProvisionSearch,
   type ProvisionStore,
-} from "@czech-legal-ai/core";
+} from "@czech-legal-ai/core/portable";
 import { z } from "zod";
 
-export function createServer(store: ProvisionStore = new JsonFileStore()): McpServer {
+/**
+ * The MCP server with its tools. Runs without Node.js (no file system), so the same code serves
+ * the local stdio server (index.ts) and the public endpoint czechlegalai.com/mcp (packages/web).
+ * Pass a ready search index to reuse it across requests.
+ */
+export function createServer(store: ProvisionStore, search: ProvisionSearch = new ProvisionSearch(store)): McpServer {
   const server = new McpServer({ name: "czech-legal-ai", version: "0.1.0" });
 
   server.registerTool(
@@ -53,8 +57,6 @@ export function createServer(store: ProvisionStore = new JsonFileStore()): McpSe
       }
     },
   );
-
-  const search = new ProvisionSearch(store);
 
   server.registerTool(
     "search_provisions",

@@ -2,12 +2,12 @@
   // Must match the Worker name in the Cloudflare dashboard
   "name": "czech-legal-ai",
   "compatibility_date": "2026-12-13",
-  // The Worker answers /api/* (demo Q&A); everything else is the static site in site/
+  // The Worker answers /api/* (demo Q&A) and /mcp (remote MCP server); everything else is the static site in site/
   "main": "packages/web/src/worker.ts",
   "assets": {
     "directory": "./site",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/mcp", "/mcp/"]
   },
   // At most 5 questions per visitor (IP) per minute, to keep API costs in check
   "ratelimits": [

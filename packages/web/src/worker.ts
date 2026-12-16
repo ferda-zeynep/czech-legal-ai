@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { answerQuestion, MAX_QUESTION_LENGTH, type AskEvent } from "./assistant.js";
 import { search, store } from "./data.js";
+import { handleMcp, MCP_PATH } from "./mcp.js";
 
 /** Bindings from wrangler.jsonc and secrets set with `wrangler secret put` */
 export interface Env {
@@ -75,6 +76,7 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === "/api/ask") return handleAsk(request, env, ctx);
+    if (url.pathname === MCP_PATH || url.pathname === `${MCP_PATH}/`) return handleMcp(request);
     if (url.pathname.startsWith("/api/")) return json({ error: "Not found." }, 404);
     return env.ASSETS.fetch(request);
   },
