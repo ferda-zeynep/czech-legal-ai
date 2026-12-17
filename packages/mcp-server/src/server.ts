@@ -67,8 +67,14 @@ export function createServer(store: ProvisionStore, search: ProvisionSearch = ne
         "326/1999 (residence of foreign nationals: visas, residence permits, employee cards, expulsion), " +
         "89/2012 (Civil Code: rent, contracts, family, property), 250/2016 (minor offences and fines), " +
         "262/2006 (Labour Code: employment contracts, wages, working hours, holidays, dismissal), " +
-        "435/2004 (Employment Act: work permits, employment of foreigners, job seekers, unemployment benefits) and " +
-        "48/1997 (public health insurance: who is insured, contributions, covered care). " +
+        "435/2004 (Employment Act: work permits, employment of foreigners, job seekers, unemployment benefits), " +
+        "48/1997 (public health insurance: who is insured, contributions, covered care), " +
+        "586/1992 (Income Tax Act: tax returns, tax residency, allowances, flat-rate expenses), " +
+        "589/1992 (social security contributions, including for the self-employed), " +
+        "455/1991 (Trade Licensing Act: trade licence / živnostenský list), " +
+        "500/2004 (Administrative Procedure Code: proceedings, deadlines, appeals, inaction of authorities), " +
+        "186/2013 (Czech citizenship: naturalisation, conditions, language and civics exam) and " +
+        "325/1999 (Asylum Act: asylum and subsidiary protection). " +
         "The laws are in Czech. Users usually ask in English: translate the question into Czech legal keywords " +
         "before calling this tool, and leave out filler words. Examples: " +
         '"my residence permit was refused" -> "zamítnutí povolení k pobytu"; ' +

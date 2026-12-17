@@ -2,7 +2,8 @@
 // (loading the bundled laws and building the search index) and how big the law data is.
 // Run after `pnpm build`:  node packages/web/scripts/measure-startup.mjs
 // Cloudflare allows about 1 s of startup CPU and a 3 MB (gzip) Worker on the free plan;
-// keep the time here well under 500 ms and the data well under 2 MB.
+// keep the time here well under 500 ms and the data under about 2.4 MB (the code adds ~0.5 MB).
+// The exact Worker size: `npx wrangler deploy --dry-run` -> "Total Upload: ... / gzip: ..." must stay under 3 MB.
 import { readdirSync, readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 

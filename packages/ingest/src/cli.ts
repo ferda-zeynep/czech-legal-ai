@@ -14,6 +14,12 @@ const SHORT_TITLES: Record<string, string> = {
   "sb/2006/262": "zákoník práce",
   "sb/2004/435": "zákon o zaměstnanosti",
   "sb/1997/48": "zákon o veřejném zdravotním pojištění",
+  "sb/1992/586": "zákon o daních z příjmů",
+  "sb/1992/589": "zákon o pojistném na sociální zabezpečení",
+  "sb/1991/455": "živnostenský zákon",
+  "sb/2004/500": "správní řád",
+  "sb/2013/186": "zákon o státním občanství",
+  "sb/1999/325": "zákon o azylu",
 };
 
 const USAGE = `Usage: czech-legal-ai-ingest <law>... [options]

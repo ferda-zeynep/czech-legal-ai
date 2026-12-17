@@ -50,6 +50,15 @@ test("'security' is state security unless it is a security deposit", () => {
   assert.ok(tokenizeQuery("Security-deposits").includes("jisto"));
 });
 
+test("tax and trade licence phrases map to Czech", () => {
+  assert.deepEqual(tokenizeQuery("tax return deadline"), tokenizeQuery("daňové přiznání lhůta"));
+  assert.deepEqual(tokenizeQuery("do I need a zivno"), tokenizeQuery("živnostenské oprávnění"));
+  assert.deepEqual(tokenizeQuery("Trade licence"), tokenizeQuery("živnostenské oprávnění"));
+  assert.ok(tokenizeQuery("flat-rate expenses").includes("pausa"));
+  // Czech words starting with "živno" are left alone
+  assert.deepEqual(tokenizeQuery("živnostník"), tokenize("živnostník"));
+});
+
 /** Two tiny made-up laws, enough to check ranking and filters */
 class MemoryStore implements ProvisionStore {
   private acts: Record<string, Act> = {

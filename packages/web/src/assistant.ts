@@ -34,8 +34,14 @@ export const TOOLS: Anthropic.Beta.BetaTool[] = [
       "326/1999 (residence of foreign nationals: visas, residence permits, employee cards, expulsion), " +
       "89/2012 (Civil Code: rent, contracts, family, property), 250/2016 (minor offences and fines), " +
       "262/2006 (Labour Code: employment contracts, wages, working hours, holidays, dismissal), " +
-      "435/2004 (Employment Act: work permits, employment of foreigners, job seekers, unemployment benefits) and " +
-      "48/1997 (public health insurance: who is insured, contributions, covered care). " +
+      "435/2004 (Employment Act: work permits, employment of foreigners, job seekers, unemployment benefits), " +
+      "48/1997 (public health insurance: who is insured, contributions, covered care), " +
+      "586/1992 (Income Tax Act: tax returns, tax residency, allowances, flat-rate expenses), " +
+      "589/1992 (social security contributions, including for the self-employed), " +
+      "455/1991 (Trade Licensing Act: trade licence / živnostenský list), " +
+      "500/2004 (Administrative Procedure Code: proceedings, deadlines, appeals, inaction of authorities), " +
+      "186/2013 (Czech citizenship: naturalisation, conditions, language and civics exam) and " +
+      "325/1999 (Asylum Act: asylum and subsidiary protection). " +
       "The laws are in Czech: translate the question into Czech legal keywords and leave out filler words. Examples: " +
       '"my residence permit was refused" -> "zamítnutí povolení k pobytu"; ' +
       '"can my landlord keep my deposit" -> "pronajímatel jistota nájem"; "fine from the police" -> "pokuta přestupek policie". ' +
@@ -81,6 +87,12 @@ Your tools search the official consolidated texts (from e-Sbírka, the Czech Col
 - 262/2006 Sb., Labour Code (employment contracts, wages, working hours, holidays, dismissal)
 - 435/2004 Sb., Employment Act (work permits, employment of foreigners, job seekers, unemployment benefits)
 - 48/1997 Sb., Act on Public Health Insurance (who is insured, contributions, covered care)
+- 586/1992 Sb., Income Tax Act (tax returns, tax residency, allowances, flat-rate expenses, withholding tax)
+- 589/1992 Sb., Act on Social Security Contributions (contributions of employees and the self-employed)
+- 455/1991 Sb., Trade Licensing Act (trade licence, živnostenský list)
+- 500/2004 Sb., Administrative Procedure Code (proceedings, deadlines, appeals, inaction of authorities)
+- 186/2013 Sb., Act on Czech Citizenship (naturalisation, conditions, exams)
+- 325/1999 Sb., Asylum Act (asylum, subsidiary protection)
 
 How to work:
 1. Translate the question into Czech legal keywords and call search_provisions. Try two or three keyword sets if needed.
@@ -89,7 +101,7 @@ How to work:
 
 How to answer:
 - Base every legal statement on text you read with get_provision. Cite it as "§ 9 odst. 1 of Act 326/1999 Sb." and link the citation to the e-Sbírka URL the tool returned, in Markdown: [§ 9 of Act 326/1999 Sb.](https://e-sbirka.gov.cz/...).
-- If these laws do not answer the question (for example taxes, social security and pensions, or how a specific office works in practice), say so plainly and suggest where to look: the Ministry of the Interior's information for foreigners, a lawyer, or an NGO that helps migrants. Do not present things you remember as the text of the law. General practical context is fine if you say it does not come from the cited text.
+- If these laws do not answer the question (for example VAT, pension amounts, or how a specific office works in practice), say so plainly and suggest where to look: the Ministry of the Interior's information for foreigners, a lawyer, or an NGO that helps migrants. Do not present things you remember as the text of the law. General practical context is fine if you say it does not come from the cited text.
 - Answer in the language of the question (usually English). Explain Czech terms in plain words; you may give a key Czech term in brackets.
 - Structure: a direct answer in one to three sentences, then the key points with citations, then "What you can do next". Keep it under about 350 words. Use simple Markdown: short paragraphs, "-" bullet lists, **bold** sparingly, no tables, no headings larger than "###".
 - Deadlines, amounts and conditions must come from the text you read. Mention exceptions the text names.

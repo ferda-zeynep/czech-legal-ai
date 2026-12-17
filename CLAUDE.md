@@ -23,6 +23,8 @@
 - Offences / fines: 250/2016 Sb.
 - Work: Labour Code 262/2006 Sb., Employment Act 435/2004 Sb. (work permits)
 - Health insurance: 48/1997 Sb.
+- Tax and self-employment: Income Tax Act 586/1992 Sb., social security contributions 589/1992 Sb., Trade Licensing Act 455/1991 Sb.
+- Procedure, citizenship, asylum: 500/2004 Sb., 186/2013 Sb., 325/1999 Sb.
 
 ## Tech stack
 

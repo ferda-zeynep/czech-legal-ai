@@ -14,6 +14,12 @@ Laws covered (full current consolidated text):
 | 89/2012 Sb. | Civil Code (občanský zákoník) | renting, deposits, contracts, family |
 | 48/1997 Sb. | Public Health Insurance Act (zákon o veřejném zdravotním pojištění) | who is insured, when insurance starts |
 | 250/2016 Sb. | Act on Liability for Offences (zákon o odpovědnosti za přestupky) | minor offences, fines |
+| 586/1992 Sb. | Income Tax Act (zákon o daních z příjmů) | tax returns, tax residency, allowances, flat-rate expenses |
+| 589/1992 Sb. | Social Security Contributions Act (zákon o pojistném na sociální zabezpečení) | contributions of employees and the self-employed |
+| 455/1991 Sb. | Trade Licensing Act (živnostenský zákon) | trade licence (živnostenský list), conditions, kinds of trades |
+| 500/2004 Sb. | Administrative Procedure Code (správní řád) | proceedings, deadlines, appeals, inaction of authorities |
+| 186/2013 Sb. | Act on Czech Citizenship (zákon o státním občanství) | naturalisation, conditions, exams |
+| 325/1999 Sb. | Asylum Act (zákon o azylu) | asylum, subsidiary protection |
 
 Not covered yet: court decisions, decrees, ministry guidelines, older versions of laws.
 

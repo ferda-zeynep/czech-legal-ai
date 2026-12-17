@@ -128,7 +128,7 @@ const ENGLISH_STOPWORDS = new Set(
   (
     "a an the my me i im ive we our you your he she they it its is are was were be been being am do does did done have has had " +
     "of to in on at for with from by about into as or and but if not no can could should would will shall may might must " +
-    "what when where which who whom why how that this these those there here so than then too very just also get got"
+    "what when where which who whom why how that this these those there here so than then too very just also get got need needs want"
   ).split(" "),
 );
 
@@ -189,6 +189,29 @@ const ENGLISH_TO_CZECH: Record<string, string> = {
   insured: "pojištěnec", premium: "pojistné", contribution: "pojistné", contributions: "pojistné",
   doctor: "lékař", hospital: "lůžková péče", treatment: "zdravotní péče", care: "péče",
   sick: "nemoc", illness: "nemoc", pregnancy: "těhotenství", pregnant: "těhotenství",
+  // income tax (586/1992)
+  tax: "daň", taxes: "daň", taxed: "daň", taxable: "daň", taxation: "daň",
+  income: "příjem", incomes: "příjmy", earnings: "příjem", earned: "příjem",
+  taxreturn: "daňové přiznání", declaration: "přiznání",
+  deduction: "odpočet", deductions: "odpočet", deductible: "odpočet",
+  allowance: "sleva", discount: "sleva", credit: "sleva", relief: "sleva", bonus: "bonus",
+  expenses: "výdaje", expense: "výdaje", costs: "výdaje", flatrate: "paušální",
+  withholding: "srážková", withheld: "srážková", dividend: "dividenda", dividends: "dividenda",
+  interest: "úrok", mortgage: "úvěr", pension: "důchod", pensions: "důchod", retirement: "důchod",
+  nonresident: "daňový nerezident", taxresident: "daňový rezident",
+  // social security (589/1992)
+  social: "sociální", socialsecurity: "sociální zabezpečení",
+  // trade licence (455/1991)
+  freelance: "živnost", freelancer: "živnost", freelancing: "živnost", tradelicence: "živnostenské oprávnění",
+  craft: "řemeslná", qualification: "způsobilost", bankruptcy: "insolvence",
+  // administrative procedure (500/2004)
+  procedure: "řízení", proceedings: "řízení", delay: "nečinnost", delayed: "nečinnost", inaction: "nečinnost",
+  objection: "námitka", complaint: "stížnost", inspection: "nahlížení do spisu",
+  representative: "zmocněnec", lawyer: "zmocněnec", interpreter: "tlumočník", translation: "překlad",
+  // citizenship (186/2013), asylum (325/1999)
+  naturalization: "udělení státního občanství", naturalisation: "udělení státního občanství",
+  exam: "zkouška", test: "zkouška", language: "jazyk",
+  protection: "ochrana", subsidiary: "doplňková ochrana", persecution: "pronásledování",
 };
 
 /** English phrases whose meaning differs from their words, read as one word before mapping */
@@ -196,6 +219,13 @@ const ENGLISH_PHRASES: Array<[RegExp, string]> = [
   [/long[- ]term/gi, "longterm"],
   [/self[- ]employed/gi, "selfemployed"],
   [/security[- ]deposits?/gi, "deposit"],
+  [/tax[- ]returns?/gi, "taxreturn"],
+  [/tax[- ]residen(?:t|ts|cy|ce)/gi, "taxresident"],
+  [/non[- ]residents?/gi, "nonresident"],
+  [/flat[- ]rate/gi, "flatrate"],
+  [/social[- ]security/gi, "socialsecurity"],
+  [/trade[- ]licen[cs]es?/gi, "tradelicence"],
+  [/(?<!\p{L})(?:živno|zivno)(?!\p{L})/giu, "tradelicence"],
 ];
 
 /**
